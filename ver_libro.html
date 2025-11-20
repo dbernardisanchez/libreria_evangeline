@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ libro.titulo }} - Evangeline{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <img src="{{ url_for('static', filename='img/' + libro.imagen) }}" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/87CEEB/FFFFFF?text='+encodeURIComponent('{{ libro.titulo }}')" class="img-fluid rounded shadow" alt="{{ libro.titulo }}"style="width: 100%; height: 400px; object-fit: cover;">
+    </div>
+    
+    <div class="col-md-8">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('listar_libros') }}">Libros</a></li>
+                <li class="breadcrumb-item active">{{ libro.titulo }}</li>
+            </ol>
+        </nav>
+        
+        <h1 class="display-6">{{ libro.titulo }}</h1>
+        <p class="lead text-muted">por {{ libro.autor }}</p>
+        
+        <div class="mb-4">
+            <span class="h3 text-primary">${{ "%.2f"|format(libro.precio) }}</span>
+            <span class="badge bg-success ms-2">Disponible</span>
+        </div>
+        
+        <div class="mb-4">
+            <form method="post" action="{{ url_for('agregar_carrito', libro_id=libro.id) }}" class="d-inline">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    🛒 Agregar al Carrito
+                </button>
+            </form>
+            <a href="{{ url_for('listar_libros') }}" class="btn btn-outline-secondary btn-lg">
+                Seguir Comprando
+            </a>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">📖 Sinopsis</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ libro.sinopsis }}</p>
+                <button class="btn btn-outline-primary btn-sm">Leer 1er Capítulo</button>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0">📋 Características</h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-1"><strong>Páginas:</strong> {{ libro.paginas }}</p>
+                        <p class="mb-1"><strong>Idioma:</strong> {{ libro.idioma }}</p>
+                        <p class="mb-1"><strong>ISBN:</strong> {{ libro.isbn }}</p>
+                        <p class="mb-1"><strong>Categoría:</strong> {{ libro.categoria }}</p>
+                        <p class="mb-0"><strong>Stock:</strong> {{ libro.stock }} unidades</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Libros Relacionados -->
+<div class="row mt-5">
+    <div class="col-12">
+        <h3 class="mb-4">Libros que podrían interesarte</h3>
+        <div class="row">
+            <!-- Aquí irían libros de la misma categoría -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <p class="text-muted">Más libros de {{ libro.categoria }} próximamente...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

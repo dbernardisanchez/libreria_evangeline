@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Administración - Evangeline{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📚 Administración de Libros</h2>
+    <a class="btn btn-success" href="{{ url_for('crear_libro') }}">+ Agregar Nuevo Libro</a>
+</div>
+
+{% if libros %}
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Portada</th>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Vendidos</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for libro in libros %}
+                    <tr>
+                        <td>
+                            <img src="{{ url_for('static', filename='img/' + libro.imagen) }}" class="img-thumbnail" style="width: 50px; height: 70px; object-fit: cover;"alt="{{ libro.titulo }}">
+                        </td>
+                        <td>
+                            <strong>{{ libro.titulo }}</strong>
+                            <br>
+                            <small class="text-muted">{{ libro.categoria }}</small>
+                        </td>
+                        <td>{{ libro.autor }}</td>
+                        <td class="text-success">${{ "%.2f"|format(libro.precio) }}</td>
+                        <td>
+                            <span class="badge {% if libro.stock > 10 %}bg-success{% else %}bg-warning{% endif %}">
+                                {{ libro.stock }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ libro.vendidos }}</span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('ver_libro', id=libro.id) }}" 
+                               class="btn btn-sm btn-outline-primary" target="_blank">
+                                👁️ Ver
+                            </a>
+                            <a href="#" class="btn btn-sm btn-outline-warning">
+                                ✏️ Editar
+                            </a>
+                            <form method="post" action="{{ url_for('eliminar_libro', id=libro.id) }}" 
+                                  class="d-inline" onsubmit="return confirm('¿Eliminar este libro?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    🗑️ Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="text-center py-5">
+    <div class="display-1 text-muted mb-4">📚</div>
+    <h3 class="text-muted">No hay libros registrados</h3>
+    <p class="text-muted">Comienza agregando el primer libro a tu catálogo</p>
+    <a href="{{ url_for('crear_libro') }}" class="btn btn-primary btn-lg">Agregar Primer Libro</a>
+</div>
+{% endif %}
+{% endblock %}
